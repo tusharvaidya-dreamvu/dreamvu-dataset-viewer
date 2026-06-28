@@ -4,10 +4,11 @@ from botocore.client import Config
 import subprocess
 import numpy as np
 import cv2
+import os
 from functools import wraps
 
 app = Flask(__name__)
-app.secret_key = "change_this_to_random_string_for_security"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "change_this_to_random_string_for_security")
 
 # --- ⚙️ ENDPOINT CONFIGURATION ---
 # Define the available endpoints for the user to choose from

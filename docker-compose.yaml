@@ -1,0 +1,15 @@
+services:
+  studio:
+    build: .
+    image: dreamvu-studio:latest
+    container_name: dreamvu-studio
+    ports:
+      - "7001:5000"
+    environment:
+      - FLASK_SECRET_KEY=${FLASK_SECRET_KEY:-change-me-in-production}
+    volumes:
+      - dreamvu-config:/root/.config/dreamvu
+    restart: unless-stopped
+
+volumes:
+  dreamvu-config:
